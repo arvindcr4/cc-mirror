@@ -75,7 +75,7 @@ test('TeamModeUpdateStep cleans legacy team assets when unsupported', () => {
       },
       prefs: {
         resolvedNpmPackage: '@anthropic-ai/claude-code',
-        resolvedNpmVersion: '2.1.12',
+        resolvedNpmVersion: '2.1.34',
         promptPackPreference: false,
         promptPackEnabled: false,
         skillInstallEnabled: false,

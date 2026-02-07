@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.6.7] - 2026-02-07
+
+### Changed
+
+- Default Claude Code npm version updated to 2.1.34.
+- tweakcc dependency updated to ^3.4.0.
+
 ## [1.6.6] - 2026-01-18
 
 ### Changed
