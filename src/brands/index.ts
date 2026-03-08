@@ -4,6 +4,8 @@ import { buildMinimaxTweakccConfig } from './minimax.js';
 import { buildOpenRouterTweakccConfig } from './openrouter.js';
 import { buildCCRouterTweakccConfig } from './ccrouter.js';
 import { buildMirrorTweakccConfig } from './mirror.js';
+import { buildCerebrasTweakccConfig } from './cerebras.js';
+import { buildPerplexityTweakccConfig } from './perplexity.js';
 
 export interface BrandPreset {
   key: string;
@@ -30,6 +32,18 @@ const BRAND_PRESETS: Record<string, BrandPreset> = {
     label: 'OpenRouter Teal',
     description: 'Light UI with teal/cyan accents and OpenRouter toolset label.',
     buildTweakccConfig: buildOpenRouterTweakccConfig,
+  },
+  perplexity: {
+    key: 'perplexity',
+    label: 'Perplexity Teal',
+    description: 'Dark teal/cyan palette for Perplexity search-powered inference.',
+    buildTweakccConfig: buildPerplexityTweakccConfig,
+  },
+  cerebras: {
+    key: 'cerebras',
+    label: 'Cerebras Violet',
+    description: 'Deep purple/violet palette for Cerebras fast inference.',
+    buildTweakccConfig: buildCerebrasTweakccConfig,
   },
   ccrouter: {
     key: 'ccrouter',

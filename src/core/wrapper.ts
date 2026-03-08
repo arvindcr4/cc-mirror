@@ -34,6 +34,16 @@ const C = {
   mirSecondary: '\x1b[38;5;250m', // Platinum
   mirAccent: '\x1b[38;5;45m', // Electric cyan
   mirDim: '\x1b[38;5;243m', // Muted silver
+  // Perplexity: Teal/Cyan gradient
+  pxPrimary: '\x1b[38;5;44m', // Bright teal/cyan
+  pxSecondary: '\x1b[38;5;50m', // Turquoise
+  pxAccent: '\x1b[38;5;36m', // Deep teal
+  pxDim: '\x1b[38;5;30m', // Muted dark cyan
+  // Cerebras: Purple/Violet gradient
+  cerPrimary: '\x1b[38;5;135m', // Purple
+  cerSecondary: '\x1b[38;5;141m', // Bright lavender
+  cerAccent: '\x1b[38;5;99m', // Deep violet
+  cerDim: '\x1b[38;5;97m', // Muted purple
   // Default: White/Gray
   defPrimary: '\x1b[38;5;255m', // White
   defDim: '\x1b[38;5;245m', // Gray
@@ -111,6 +121,32 @@ const SPLASH_ART: SplashArt = {
     `${C.mirSecondary}      Claude ${C.mirDim}━${C.mirSecondary} Pure Reflection${C.reset}`,
     '',
   ],
+  perplexity: [
+    '',
+    `${C.pxPrimary}    ██████╗ ███████╗██████╗ ██████╗ ██╗     ███████╗██╗  ██╗██╗████████╗██╗   ██╗${C.reset}`,
+    `${C.pxPrimary}    ██╔══██╗██╔════╝██╔══██╗██╔══██╗██║     ██╔════╝╚██╗██╔╝██║╚══██╔══╝╚██╗ ██╔╝${C.reset}`,
+    `${C.pxSecondary}    ██████╔╝█████╗  ██████╔╝██████╔╝██║     █████╗   ╚███╔╝ ██║   ██║    ╚████╔╝${C.reset}`,
+    `${C.pxSecondary}    ██╔═══╝ ██╔══╝  ██╔══██╗██╔═══╝ ██║     ██╔══╝   ██╔██╗ ██║   ██║     ╚██╔╝${C.reset}`,
+    `${C.pxAccent}    ██║     ███████╗██║  ██║██║     ███████╗███████╗██╔╝ ██╗██║   ██║      ██║${C.reset}`,
+    `${C.pxAccent}    ╚═╝     ╚══════╝╚═╝  ╚═╝╚═╝     ╚══════╝╚══════╝╚═╝  ╚═╝╚═╝   ╚═╝      ╚═╝${C.reset}`,
+    '',
+    `${C.pxDim}    ━━━━━━━━━━━━━━━━━${C.pxPrimary}◆${C.pxDim}━━━━━━━━━━━━━━━━━${C.reset}`,
+    `${C.pxSecondary}        Search ${C.pxDim}━${C.pxSecondary} Sonar Pro${C.reset}`,
+    '',
+  ],
+  cerebras: [
+    '',
+    `${C.cerPrimary}     ██████╗███████╗██████╗ ███████╗██████╗ ██████╗  █████╗ ███████╗${C.reset}`,
+    `${C.cerPrimary}    ██╔════╝██╔════╝██╔══██╗██╔════╝██╔══██╗██╔══██╗██╔══██╗██╔════╝${C.reset}`,
+    `${C.cerSecondary}    ██║     █████╗  ██████╔╝█████╗  ██████╔╝██████╔╝███████║███████╗${C.reset}`,
+    `${C.cerSecondary}    ██║     ██╔══╝  ██╔══██╗██╔══╝  ██╔══██╗██╔══██╗██╔══██║╚════██║${C.reset}`,
+    `${C.cerAccent}    ╚██████╗███████╗██║  ██║███████╗██████╔╝██║  ██║██║  ██║███████║${C.reset}`,
+    `${C.cerAccent}     ╚═════╝╚══════╝╚═╝  ╚═╝╚══════╝╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝${C.reset}`,
+    '',
+    `${C.cerDim}    ━━━━━━━━━━━━━━━━${C.cerPrimary}◆${C.cerDim}━━━━━━━━━━━━━━━━${C.reset}`,
+    `${C.cerSecondary}       Fast Inference ${C.cerDim}━${C.cerSecondary} Llama Scout${C.reset}`,
+    '',
+  ],
   default: [
     '',
     `${C.defPrimary}    ██████╗ ██████╗   ${C.defDim}━━  M I R R O R${C.reset}`,
@@ -123,7 +159,7 @@ const SPLASH_ART: SplashArt = {
   ],
 };
 
-const KNOWN_SPLASH_STYLES = ['zai', 'minimax', 'openrouter', 'ccrouter', 'mirror'];
+const KNOWN_SPLASH_STYLES = ['zai', 'minimax', 'openrouter', 'ccrouter', 'mirror', 'perplexity'];
 
 const buildWindowsWrapperScript = (opts: {
   configDir: string;
@@ -341,6 +377,18 @@ export const writeWrapper = (
     "        cat <<'CCMMIR'",
     ...SPLASH_ART.mirror,
     'CCMMIR',
+    '        __cc_show_label="0"',
+    '        ;;',
+    '      perplexity)',
+    "        cat <<'CCMPX'",
+    ...SPLASH_ART.perplexity,
+    'CCMPX',
+    '        __cc_show_label="0"',
+    '        ;;',
+    '      cerebras)',
+    "        cat <<'CCMCER'",
+    ...SPLASH_ART.cerebras,
+    'CCMCER',
     '        __cc_show_label="0"',
     '        ;;',
     '      *)',
