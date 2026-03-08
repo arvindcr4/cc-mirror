@@ -29,6 +29,7 @@ COMMANDS
   update [name]                Update to latest Claude Code
   remove <name>                Remove a variant
   doctor                       Health check all variants
+  benchmark                    Test API connectivity and latency for all variants
   tweak <name>                 Launch tweakcc customization
   tasks [operation]            Manage legacy team tasks (cc-mirror 1.6.3 only)
 

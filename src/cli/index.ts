@@ -13,6 +13,7 @@ import {
   runUpdateCommand,
   runCreateCommand,
   runTasksCommand,
+  runBenchmarkCommand,
 } from './commands/index.js';
 
 const main = async () => {
@@ -77,6 +78,10 @@ const main = async () => {
 
     case 'tasks':
       await runTasksCommand({ opts });
+      break;
+
+    case 'benchmark':
+      await runBenchmarkCommand({ opts });
       break;
 
     default:
