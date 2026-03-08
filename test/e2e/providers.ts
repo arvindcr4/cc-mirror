@@ -35,4 +35,12 @@ export const PROVIDERS = [
     expectedSplashStyle: 'ccrouter',
     colorCode: '\\x1b[38;5;39m', // Sky blue
   },
+  {
+    key: 'groq',
+    name: 'Groq',
+    apiKey: 'test-groq-key',
+    expectedThemeId: 'groq-volt',
+    expectedSplashStyle: 'groq',
+    colorCode: '\\x1b[38;5;148m', // Lime green
+  },
 ];

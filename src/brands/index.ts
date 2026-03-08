@@ -4,6 +4,7 @@ import { buildMinimaxTweakccConfig } from './minimax.js';
 import { buildOpenRouterTweakccConfig } from './openrouter.js';
 import { buildCCRouterTweakccConfig } from './ccrouter.js';
 import { buildMirrorTweakccConfig } from './mirror.js';
+import { buildGroqTweakccConfig } from './groq.js';
 
 export interface BrandPreset {
   key: string;
@@ -30,6 +31,12 @@ const BRAND_PRESETS: Record<string, BrandPreset> = {
     label: 'OpenRouter Teal',
     description: 'Light UI with teal/cyan accents and OpenRouter toolset label.',
     buildTweakccConfig: buildOpenRouterTweakccConfig,
+  },
+  groq: {
+    key: 'groq',
+    label: 'Groq Volt',
+    description: 'Dark palette with green/lime accents for Groq fast inference.',
+    buildTweakccConfig: buildGroqTweakccConfig,
   },
   ccrouter: {
     key: 'ccrouter',

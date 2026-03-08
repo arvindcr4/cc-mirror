@@ -34,6 +34,11 @@ const C = {
   mirSecondary: '\x1b[38;5;250m', // Platinum
   mirAccent: '\x1b[38;5;45m', // Electric cyan
   mirDim: '\x1b[38;5;243m', // Muted silver
+  // Groq: Green/Lime gradient
+  grqPrimary: '\x1b[38;5;148m', // Lime green
+  grqSecondary: '\x1b[38;5;154m', // Bright lime
+  grqAccent: '\x1b[38;5;70m', // Deep green
+  grqDim: '\x1b[38;5;106m', // Muted olive-green
   // Default: White/Gray
   defPrimary: '\x1b[38;5;255m', // White
   defDim: '\x1b[38;5;245m', // Gray
@@ -111,6 +116,19 @@ const SPLASH_ART: SplashArt = {
     `${C.mirSecondary}      Claude ${C.mirDim}━${C.mirSecondary} Pure Reflection${C.reset}`,
     '',
   ],
+  groq: [
+    '',
+    `${C.grqPrimary}     ██████╗ ██████╗  ██████╗  ██████╗${C.reset}`,
+    `${C.grqPrimary}    ██╔════╝ ██╔══██╗██╔═══██╗██╔═══██╗${C.reset}`,
+    `${C.grqSecondary}    ██║  ███╗██████╔╝██║   ██║██║   ██║${C.reset}`,
+    `${C.grqSecondary}    ██║   ██║██╔══██╗██║   ██║██║▄▄ ██║${C.reset}`,
+    `${C.grqAccent}    ╚██████╔╝██║  ██║╚██████╔╝╚██████╔╝${C.reset}`,
+    `${C.grqAccent}     ╚═════╝ ╚═╝  ╚═╝ ╚═════╝  ╚══▀▀═╝${C.reset}`,
+    '',
+    `${C.grqDim}    ━━━━━━━━━━━━${C.grqPrimary}◆${C.grqDim}━━━━━━━━━━━━${C.reset}`,
+    `${C.grqSecondary}      Fast AI Inference${C.reset}`,
+    '',
+  ],
   default: [
     '',
     `${C.defPrimary}    ██████╗ ██████╗   ${C.defDim}━━  M I R R O R${C.reset}`,
@@ -123,7 +141,7 @@ const SPLASH_ART: SplashArt = {
   ],
 };
 
-const KNOWN_SPLASH_STYLES = ['zai', 'minimax', 'openrouter', 'ccrouter', 'mirror'];
+const KNOWN_SPLASH_STYLES = ['zai', 'minimax', 'openrouter', 'ccrouter', 'mirror', 'groq'];
 
 const buildWindowsWrapperScript = (opts: {
   configDir: string;
@@ -341,6 +359,12 @@ export const writeWrapper = (
     "        cat <<'CCMMIR'",
     ...SPLASH_ART.mirror,
     'CCMMIR',
+    '        __cc_show_label="0"',
+    '        ;;',
+    '      groq)',
+    "        cat <<'CCMGRQ'",
+    ...SPLASH_ART.groq,
+    'CCMGRQ',
     '        __cc_show_label="0"',
     '        ;;',
     '      *)',
