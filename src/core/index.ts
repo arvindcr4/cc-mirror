@@ -78,6 +78,15 @@ export const doctor = (rootDir: string, binDir: string): DoctorReportItem[] => {
 
 export const listVariants = (rootDir: string): VariantEntry[] => listVariantsImpl(rootDir);
 
+export {
+  exportVariant,
+  exportVariantToFile,
+  readExportFile,
+  detectRedactedKeys,
+  applyApiKeys,
+} from './export-import.js';
+export type { VariantExport } from './export-import.js';
+
 export const tweakVariant = (rootDir: string, name: string): void => {
   const resolvedRoot = expandTilde(rootDir || DEFAULT_ROOT) ?? rootDir;
   const variantDir = path.join(resolvedRoot, name);

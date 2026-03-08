@@ -30,6 +30,8 @@ COMMANDS
   remove <name>                Remove a variant
   doctor                       Health check all variants
   tweak <name>                 Launch tweakcc customization
+  export <name> [file]         Export variant config to JSON (API keys redacted)
+  import <file>                Import variant config from JSON (prompts for keys)
   tasks [operation]            Manage legacy team tasks (cc-mirror 1.6.3 only)
 
 OPTIONS (create/quick)
@@ -61,6 +63,8 @@ PROVIDERS
 EXAMPLES
   npx cc-mirror quick --provider mirror --name mclaude
   npx cc-mirror quick --provider zai --api-key "$Z_AI_API_KEY"
+  npx cc-mirror export zai ./backup.json
+  npx cc-mirror import ./backup.json
   npx cc-mirror tasks graph
   npx cc-mirror doctor
 

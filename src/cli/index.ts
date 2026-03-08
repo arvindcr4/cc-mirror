@@ -13,6 +13,8 @@ import {
   runUpdateCommand,
   runCreateCommand,
   runTasksCommand,
+  runExportCommand,
+  runImportCommand,
 } from './commands/index.js';
 
 const main = async () => {
@@ -77,6 +79,14 @@ const main = async () => {
 
     case 'tasks':
       await runTasksCommand({ opts });
+      break;
+
+    case 'export':
+      runExportCommand({ opts });
+      break;
+
+    case 'import':
+      await runImportCommand({ opts });
       break;
 
     default:

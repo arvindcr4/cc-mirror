@@ -9,3 +9,5 @@ export { runTweakCommand, type TweakCommandOptions } from './tweak.js';
 export { runUpdateCommand, type UpdateCommandOptions } from './update.js';
 export { runCreateCommand, type CreateCommandOptions } from './create.js';
 export { runTasksCommand, type TasksCommandOptions } from './tasks.js';
+export { runExportCommand, type ExportCommandOptions } from './exportCmd.js';
+export { runImportCommand, type ImportCommandOptions } from './importCmd.js';
