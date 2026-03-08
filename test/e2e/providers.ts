@@ -35,4 +35,12 @@ export const PROVIDERS = [
     expectedSplashStyle: 'ccrouter',
     colorCode: '\\x1b[38;5;39m', // Sky blue
   },
+  {
+    key: 'perplexity',
+    name: 'Perplexity',
+    apiKey: 'test-perplexity-key',
+    expectedThemeId: 'perplexity-teal',
+    expectedSplashStyle: 'perplexity',
+    colorCode: '\\x1b[38;5;44m', // Bright teal/cyan
+  },
 ];

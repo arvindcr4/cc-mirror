@@ -7,8 +7,7 @@ import assert from 'node:assert/strict';
 import React from 'react';
 import { render } from 'ink-testing-library';
 import { HomeScreen } from '../../src/tui/screens/HomeScreen.js';
-import { icons } from '../../src/tui/components/ui/theme.js';
-import { tick, send, waitFor, KEYS } from '../helpers/index.js';
+import { tick, send, KEYS } from '../helpers/index.js';
 
 test('HomeScreen renders with logo and menu items', async () => {
   let _selectedValue = '';
@@ -89,13 +88,17 @@ test('Menu wrap-around navigation works correctly', async () => {
 
   await tick();
 
-  // Navigate up from first item (should wrap to last - Exit)
-  await send(app.stdin, KEYS.up);
-  const moved = await waitFor(() => (app.lastFrame() || '').includes(`${icons.pointer} Until next time`));
-  assert.ok(moved, 'Selection should wrap to Exit');
+  // There are 8 menu items (index 0-7). Navigate down 8 times to wrap
+  // from first (index 0) through last (index 7) and back to first (index 0).
+  // Then press enter to verify wrap happened by checking the callback value.
+  for (let i = 0; i < 8; i += 1) {
+    await send(app.stdin, KEYS.down);
+  }
+
+  // After 8 down presses: 0->1->2->3->4->5->6->7->0 (wrapped to Quick Setup)
   await send(app.stdin, KEYS.enter);
 
-  assert.equal(selectedValue, 'exit', 'Should wrap to Exit');
+  assert.equal(selectedValue, 'quick', 'Should wrap back to Quick Setup after navigating past last item');
 
   app.unmount();
 });

@@ -34,6 +34,11 @@ const C = {
   mirSecondary: '\x1b[38;5;250m', // Platinum
   mirAccent: '\x1b[38;5;45m', // Electric cyan
   mirDim: '\x1b[38;5;243m', // Muted silver
+  // Perplexity: Teal/Cyan gradient
+  pxPrimary: '\x1b[38;5;44m', // Bright teal/cyan
+  pxSecondary: '\x1b[38;5;50m', // Light cyan
+  pxAccent: '\x1b[38;5;36m', // Deep teal
+  pxDim: '\x1b[38;5;30m', // Muted teal
   // Default: White/Gray
   defPrimary: '\x1b[38;5;255m', // White
   defDim: '\x1b[38;5;245m', // Gray
@@ -98,6 +103,19 @@ const SPLASH_ART: SplashArt = {
     `${C.ccrSecondary}      Claude Code Router ${C.ccrDim}━${C.ccrSecondary} Any Model${C.reset}`,
     '',
   ],
+  perplexity: [
+    '',
+    `${C.pxPrimary}    ██████╗ ███████╗██████╗ ██████╗ ██╗     ███████╗██╗  ██╗██╗████████╗██╗   ██╗${C.reset}`,
+    `${C.pxPrimary}    ██╔══██╗██╔════╝██╔══██╗██╔══██╗██║     ██╔════╝╚██╗██╔╝██║╚══██╔══╝╚██╗ ██╔╝${C.reset}`,
+    `${C.pxSecondary}    ██████╔╝█████╗  ██████╔╝██████╔╝██║     █████╗   ╚███╔╝ ██║   ██║    ╚████╔╝${C.reset}`,
+    `${C.pxSecondary}    ██╔═══╝ ██╔══╝  ██╔══██╗██╔═══╝ ██║     ██╔══╝   ██╔██╗ ██║   ██║     ╚██╔╝${C.reset}`,
+    `${C.pxAccent}    ██║     ███████╗██║  ██║██║     ███████╗███████╗██╔╝ ██╗██║   ██║      ██║${C.reset}`,
+    `${C.pxAccent}    ╚═╝     ╚══════╝╚═╝  ╚═╝╚═╝     ╚══════╝╚══════╝╚═╝  ╚═╝╚═╝   ╚═╝      ╚═╝${C.reset}`,
+    '',
+    `${C.pxDim}    ━━━━━━━━━━━━━━━${C.pxPrimary}◆${C.pxDim}━━━━━━━━━━━━━━━${C.reset}`,
+    `${C.pxSecondary}      Search ${C.pxDim}━${C.pxSecondary} Sonar Pro${C.reset}`,
+    '',
+  ],
   mirror: [
     '',
     `${C.mirPrimary}    ███╗   ███╗██╗██████╗ ██████╗  ██████╗ ██████╗${C.reset}`,
@@ -123,7 +141,7 @@ const SPLASH_ART: SplashArt = {
   ],
 };
 
-const KNOWN_SPLASH_STYLES = ['zai', 'minimax', 'openrouter', 'ccrouter', 'mirror'];
+const KNOWN_SPLASH_STYLES = ['zai', 'minimax', 'openrouter', 'ccrouter', 'perplexity', 'mirror'];
 
 const buildWindowsWrapperScript = (opts: {
   configDir: string;
@@ -335,6 +353,12 @@ export const writeWrapper = (
     "        cat <<'CCMCCR'",
     ...SPLASH_ART.ccrouter,
     'CCMCCR',
+    '        __cc_show_label="0"',
+    '        ;;',
+    '      perplexity)',
+    "        cat <<'CCMPX'",
+    ...SPLASH_ART.perplexity,
+    'CCMPX',
     '        __cc_show_label="0"',
     '        ;;',
     '      mirror)',

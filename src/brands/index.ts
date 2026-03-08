@@ -4,6 +4,7 @@ import { buildMinimaxTweakccConfig } from './minimax.js';
 import { buildOpenRouterTweakccConfig } from './openrouter.js';
 import { buildCCRouterTweakccConfig } from './ccrouter.js';
 import { buildMirrorTweakccConfig } from './mirror.js';
+import { buildPerplexityTweakccConfig } from './perplexity.js';
 
 export interface BrandPreset {
   key: string;
@@ -36,6 +37,12 @@ const BRAND_PRESETS: Record<string, BrandPreset> = {
     label: 'CCRouter Sky',
     description: 'Airy sky-blue accents for Claude Code Router.',
     buildTweakccConfig: buildCCRouterTweakccConfig,
+  },
+  perplexity: {
+    key: 'perplexity',
+    label: 'Perplexity Teal',
+    description: 'Dark teal/cyan palette for Perplexity search-powered inference.',
+    buildTweakccConfig: buildPerplexityTweakccConfig,
   },
   mirror: {
     key: 'mirror',
