@@ -26,6 +26,7 @@ COMMANDS
   quick [options]              Fast setup: provider → ready in 30s
   create [options]             Full configuration wizard
   list                         List all variants
+  compare                      Side-by-side comparison table of all variants
   update [name]                Update to latest Claude Code
   remove <name>                Remove a variant
   doctor                       Health check all variants

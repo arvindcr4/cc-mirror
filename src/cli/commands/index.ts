@@ -3,6 +3,7 @@
  */
 
 export { runListCommand, type ListCommandOptions } from './list.js';
+export { runCompareCommand, type CompareCommandOptions } from './compare.js';
 export { runDoctorCommand, type DoctorCommandOptions } from './doctorCmd.js';
 export { runRemoveCommand, type RemoveCommandOptions } from './remove.js';
 export { runTweakCommand, type TweakCommandOptions } from './tweak.js';

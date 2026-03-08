@@ -7,6 +7,7 @@ import { printHelp, printHaiku } from './help.js';
 import { runTui, shouldLaunchTui } from './tui.js';
 import {
   runListCommand,
+  runCompareCommand,
   runDoctorCommand,
   runRemoveCommand,
   runTweakCommand,
@@ -53,6 +54,10 @@ const main = async () => {
   switch (cmd) {
     case 'list':
       runListCommand({ opts });
+      break;
+
+    case 'compare':
+      runCompareCommand({ opts });
       break;
 
     case 'doctor':
